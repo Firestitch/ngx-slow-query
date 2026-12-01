@@ -18,10 +18,9 @@ import { SlowQuery } from '../../interfaces';
 
 /**
  * The queries that ran slow, one row per statement, what ran it and day
- * (UTC), the latest day first and within it the one that took longest
- * altogether, unless a column is sorted. Searched by a keyword over the
- * statement, what ran it, the path and the caller, and narrowed by what kind
- * of thing ran it and by day.
+ * (UTC), the one that last ran slow first, until another column is sorted.
+ * Searched by a keyword over the statement, what ran it, the path and the
+ * caller, and narrowed by what kind of thing ran it and by day.
  *
  * Each statement links to its row's id, relative to this list's route: the
  * host mounts FsSlowQueryComponent there as a routed dialog
@@ -52,6 +51,11 @@ export class FsSlowQueriesComponent {
     },
     noResults: {
       message: 'No query ran slow',
+    },
+    // The query that just ran slow on top: with no sort, fs-list sorts by its first sortable column, oldest day first
+    sort: {
+      value: 'modifyDate',
+      direction: 'desc',
     },
     filters: [
       {
